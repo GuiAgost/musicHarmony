@@ -25,14 +25,14 @@ public class FormController {
     private UserService userService;
 
     @GetMapping("formulario")
-    public String form(){
+    public String form() {
         return "cadastro/formulario";
     }
 
     @PostMapping("/formulario")
-    public String toSave(Model model, @Valid                                                                                                                                              RequestRegistration request, BindingResult registrationError){
+    public String toSave(Model model, @Valid RequestRegistration request, BindingResult bindingResult) {
 
-        if (registrationError.hasErrors()) {
+        if (bindingResult.hasErrors()) {
             return "cadastro/formulario";
         }
 
